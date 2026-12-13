@@ -1,0 +1,48 @@
+name: Checks
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  core:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "${{ matrix.python }}"
+      - run: python -m unittest discover -s tests
+      - run: python -m forkrail build
+      - run: cmp docs/demo.html dist/index.html
+      - run: python -m examples.sqlite_replay
+      - run: python -m examples.otlp_replay
+      - name: Check the synthetic holdout really blocks, not a runtime failure
+        run: |
+          python -m forkrail search --out pick.json
+          status=0
+          python -m forkrail verify pick.json --out result.json --junit gate.xml || status=$?
+          test "$status" -eq 1
+  integration:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7
+        with:
+          python-version: "3.12"
+      - run: python -m pip install -e '.[otel,dev]'
+      - run: ruff check .
+      - run: ruff format --check .
+      - run: python -m examples.otel_sdk
+      - run: python -m playwright install --with-deps --only-shell chromium
+      - run: python -m tests.browser_smoke
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7
+      - run: docker compose up --build -d
+      - run: curl --retry 10 --retry-connrefused --fail --silent --show-error http://127.0.0.1:8080/ -o /tmp/index.html
+      - run: grep -Fq "Forkrail" /tmp/index.html
+      - if: always()
+        run: docker compose down

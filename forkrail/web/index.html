@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-@@HASH@@'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="color-scheme" content="light">
+  <title>Forkrail · Agent 回放实验室</title>
+  <style>@@CSS@@</style>
+</head>
+<body>
+<header>
+  <div class="wrap topbar">
+    <div class="brand">
+      <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+        <rect width="40" height="40" fill="#5446da" rx="11"/>
+        <path d="M12 30V11M12 25C12 16 28 22 28 11" fill="none" stroke="white" stroke-width="3.3" stroke-linecap="round"/>
+        <circle cx="12" cy="10" r="3.5" fill="white"/><circle cx="28" cy="10" r="3.5" fill="#a8ffdd"/>
+        <circle cx="12" cy="30" r="3.5" fill="white"/>
+      </svg>
+      <span>Forkrail</span>
+    </div>
+    <nav aria-label="工作区">
+      <button data-page="review">回放审查</button>
+      <button data-page="search">策略寻优</button>
+      <button data-page="guide">接入指南</button>
+    </nav>
+    <div class="actions"><span id="mode"></span>
+      <button id="export" class="button quiet">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg>导出证据
+      </button>
+    </div>
+  </div>
+</header>
+<main class="wrap" id="main">
+  <noscript>本地回放报告需要 JavaScript，不需要联网。也可使用命令行读取 JSON 和 JUnit 结果。</noscript>
+</main>
+<footer class="wrap" id="footer"></footer>
+<div id="live" class="sr" aria-live="polite"></div>
+<script id="catalog" type="application/json">@@DATA@@</script>
+<script>@@JS@@</script>
+</body>
+</html>

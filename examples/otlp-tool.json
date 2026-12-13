@@ -1,0 +1,26 @@
+{
+  "resourceSpans": [{
+    "scopeSpans": [{
+      "scope": { "name": "forkrail.example" },
+      "spans": [{
+        "traceId": "0123456789abcdef0123456789abcdef",
+        "spanId": "0000000000000001",
+        "name": "execute_tool inventory",
+        "startTimeUnixNano": "1700000000100000000",
+        "endTimeUnixNano": "1700000000102400000",
+        "attributes": [
+          {"key": "gen_ai.operation.name", "value": {"stringValue": "execute_tool"}},
+          {"key": "gen_ai.tool.name", "value": {"stringValue": "inventory"}},
+          {"key": "gen_ai.tool.call.arguments", "value": {"kvlistValue": {"values": [
+            {"key": "sku", "value": {"stringValue": "CABLE"}}
+          ]}}},
+          {"key": "gen_ai.tool.call.result", "value": {"kvlistValue": {"values": [
+            {"key": "units", "value": {"intValue": "3"}}
+          ]}}},
+          {"key": "forkrail.context.tokens", "value": {"intValue": "0"}}
+        ],
+        "status": {"code": 1}
+      }]
+    }]
+  }]
+}

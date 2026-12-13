@@ -1,0 +1,4 @@
+* text=auto eol=lf
+*.png binary
+docs/demo.html linguist-generated=true
+forkrail/data/*.jsonl linguist-generated=true

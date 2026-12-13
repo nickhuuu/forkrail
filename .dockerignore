@@ -1,0 +1,7 @@
+*
+!forkrail/
+!forkrail/**
+forkrail/**/__pycache__/
+forkrail/**/*.pyc
+forkrail/**/*.local.jsonl
+forkrail/**/*.otlp.json
